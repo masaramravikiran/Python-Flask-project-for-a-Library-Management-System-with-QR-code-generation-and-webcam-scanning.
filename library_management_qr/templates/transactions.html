@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Transactions</h1>
+  <div class="card">
+    <form class="form" method="post" action="{{ url_for('borrow_action') }}">
+      <h3>Borrow</h3>
+      <div class="form-row">
+        <input name="book_id" type="number" placeholder="Book ID" required/>
+        <input name="member_id" type="number" placeholder="Member ID" required/>
+      </div>
+      <button type="submit" class="btn">Borrow</button>
+    </form>
+  </div>
+  <div class="card" style="margin-top:1rem;">
+    <form class="form" method="post" action="{{ url_for('return_action') }}">
+      <h3>Return</h3>
+      <div class="form-row">
+        <input name="book_id" type="number" placeholder="Book ID" required/>
+      </div>
+      <button type="submit" class="btn secondary">Return</button>
+    </form>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <table>
+      <thead><tr><th>ID</th><th>Book</th><th>Member</th><th>Borrowed At</th><th>Returned At</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for t in transactions %}
+        <tr>
+          <td>{{ t.id }}</td>
+          <td>{{ t.book.title }} ({{ t.book.id }})</td>
+          <td>{{ t.member.name }} ({{ t.member.id }})</td>
+          <td>{{ t.borrowed_at }}</td>
+          <td>{{ t.returned_at or '—' }}</td>
+          <td>
+            {% if t.returned_at %}
+              <span class="badge">Returned</span>
+            {% else %}
+              <span class="badge">Borrowed</span>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

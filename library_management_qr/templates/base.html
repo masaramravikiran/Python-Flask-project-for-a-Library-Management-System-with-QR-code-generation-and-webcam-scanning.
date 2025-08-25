@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library QR</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <div class="container" style="display:flex; align-items:center; justify-content: space-between;">
+    <nav>
+      <a href="{{ url_for('index') }}" class="{{ 'active' if request.endpoint == 'index' else '' }}">Dashboard</a>
+      <a href="{{ url_for('books_page') }}" class="{{ 'active' if request.endpoint == 'books_page' else '' }}">Books</a>
+      <a href="{{ url_for('members_page') }}" class="{{ 'active' if request.endpoint == 'members_page' else '' }}">Members</a>
+      <a href="{{ url_for('transactions_page') }}" class="{{ 'active' if request.endpoint == 'transactions_page' else '' }}">Transactions</a>
+    </nav>
+    <div class="actions">
+      <a class="btn ghost" href="https://localhost" onclick="alert('Replace with your docs URL'); return false;">Docs</a>
+      <span class="badge">Demo</span>
+    </div>
+  </div>
+</header>
+<main class="container">
+  {% include "_flash.html" %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="container">Built with Flask · SQLite · QR · 2025</footer>
+</body>
+</html>

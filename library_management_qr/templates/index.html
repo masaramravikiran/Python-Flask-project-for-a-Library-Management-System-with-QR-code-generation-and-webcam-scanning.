@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Library Dashboard</h1>
+  <div class="form-row-3">
+    <div class="card">
+      <h2>Books</h2>
+      <p>Total: {{ stats.books }}</p>
+      <a class="btn" href="{{ url_for('books_page') }}">Manage</a>
+    </div>
+    <div class="card">
+      <h2>Members</h2>
+      <p>Total: {{ stats.members }}</p>
+      <a class="btn" href="{{ url_for('members_page') }}">Manage</a>
+    </div>
+    <div class="card">
+      <h2>Active Borrows</h2>
+      <p>{{ stats.active_borrows }}</p>
+      <a class="btn" href="{{ url_for('transactions_page') }}">View</a>
+    </div>
+  </div>
+{% endblock %}
